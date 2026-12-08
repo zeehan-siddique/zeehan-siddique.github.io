@@ -33,7 +33,6 @@
     <header class="header">
         <div class="container nav-container">
             <a href="#home" class="logo">
-                <span class="logo-mark">Z</span>
                 <span>Zeehan<span class="accent">.</span></span>
             </a>
 
@@ -157,6 +156,15 @@
                 </div>
                 <div class="cv-grid">
                     <div class="cv-item">
+                        <span class="cv-date">Internship</span>
+                        <h3 class="cert-link" data-cert="assets/bpdb_internship.png">Engineering Intern</h3>
+                        <p class="cv-org">Bangladesh Power Development Board (BPDB)</p>
+                        <ul class="cv-details">
+                            <li>Gained hands-on exposure to power generation systems, turbines, boilers, and plant operations.</li>
+                            <li>Observed electrical distribution, control instrumentation, and maintenance procedures.</li>
+                        </ul>
+                    </div>
+                    <div class="cv-item">
                         <span class="cv-date">June 2025 – Present</span>
                         <h3>Co-Founder &amp; Treasurer</h3>
                         <p class="cv-org">Short Circuit, Dhaka</p>
@@ -253,8 +261,14 @@
                     <h2 class="section-title">Projects<span class="accent">.</span></h2>
                 </div>
                 <div class="project-grid">
-                    <!-- Projects will be loaded from Supabase -->
-                    <div class="loading-placeholder">Loading projects...</div>
+                    <article class="project-card">
+                        <div class="project-info">
+                            <span class="cv-date">Ongoing Project</span>
+                            <h3>Exoskeleton Arm</h3>
+                            <p>Designing a wearable mechanical exoskeleton arm, performing structural and kinematic analysis, and developing the integrated electrical control circuit.</p>
+                        </div>
+                    </article>
+                    <!-- Additional projects will be loaded from Supabase -->
                 </div>
             </div>
         </section>
@@ -333,7 +347,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/main.js?v=6"></script>
+    <script src="js/main.js?v=7"></script>
 </body>
 
 </html>
