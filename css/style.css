@@ -816,6 +816,62 @@ img {
     transition: transform 0.4s ease;
 }
 
+.project-image.project-image-cad {
+    background: #ffffff;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.project-image.project-image-cad img {
+    object-fit: contain;
+}
+
+.project-image.project-image-cad::after {
+    display: none;
+}
+
+.project-breakdown {
+    list-style: none;
+    margin: 0.25rem 0 1.25rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+}
+
+.project-breakdown li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding-left: 0.9rem;
+    position: relative;
+}
+
+.project-breakdown li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.project-breakdown strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.project-links .btn {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+}
+
 .project-card:hover .project-image img {
     transform: scale(1.04);
 }
