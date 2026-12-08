@@ -185,18 +185,11 @@ const loadDynamicContent = async () => {
                     document.body.setAttribute('data-layout', content.layout);
                 }
 
-                // Update Logo
-                if (content.logoText || content.logoUrl) {
+                // Update Logo (keep clean Z mark, omit photo)
+                if (content.logoText) {
                     const logo = document.querySelector('.logo');
                     if (logo) {
-                        let logoContent = '';
-                        if (content.logoUrl) {
-                            logoContent += `<img src="${content.logoUrl}" alt="Logo" style="height: 32px; width: 32px; margin-right: 12px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.1);">`;
-                        }
-                        if (content.logoText) {
-                            logoContent += content.logoText;
-                        }
-                        logo.innerHTML = logoContent;
+                        logo.innerHTML = `<span class="logo-mark">Z</span><span>${content.logoText}<span class="accent">.</span></span>`;
                     }
                 }
 
