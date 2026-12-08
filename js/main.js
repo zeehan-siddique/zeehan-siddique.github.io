@@ -42,10 +42,14 @@ const loadDynamicContent = async () => {
 
             if (item.section_name === 'hero') {
                 console.log("Updating Hero section...");
-                if (content.name) document.querySelector('.hero .headline').innerText = content.name;
-                if (content.subtitle) document.querySelector('.hero .subtitle').innerText = content.subtitle;
-                if (content.description) document.querySelector('.hero .description').innerText = content.description;
-                if (content.profile_url) document.querySelector('.profile-pic').src = content.profile_url;
+                const headlineEl = document.querySelector('.hero .headline');
+                const subtitleEl = document.querySelector('.hero .subtitle');
+                const descEl = document.querySelector('.hero .description');
+                const profileEl = document.querySelector('.profile-pic');
+                if (headlineEl && content.name) headlineEl.innerText = content.name;
+                if (subtitleEl && content.subtitle) subtitleEl.innerText = content.subtitle;
+                if (descEl && content.description) descEl.innerText = content.description;
+                if (profileEl && content.profile_url) profileEl.src = content.profile_url;
             }
 
             else if (item.section_name === 'education' && content.raw) {
@@ -53,11 +57,12 @@ const loadDynamicContent = async () => {
                 if (container) {
                     container.innerHTML = content.raw.split('\n').map(line => {
                         const parts = line.split('|').map(s => s.trim());
+                        const meta = (parts[3] || '').toLowerCase().includes('cgpa') ? '' : (parts[3] || '');
                         return `<div class="cv-item">
                             <span class="cv-date">${parts[0] || ''}</span>
                             <h3>${parts[1] || ''}</h3>
                             <p class="cv-org">${parts[2] || ''}</p>
-                            <p class="cv-meta">${parts[3] || ''}</p>
+                            ${meta ? `<p class="cv-meta">${meta}</p>` : ''}
                         </div>`;
                     }).join('');
                 }
@@ -108,9 +113,10 @@ const loadDynamicContent = async () => {
                     container.innerHTML = content.raw.split('\n').map(line => {
                         const parts = line.split('|').map(s => s.trim());
                         return `<div class="cv-item">
+                            <span class="cv-date">Activity</span>
                             <h3>${parts[0] || ''}</h3>
                             <p class="cv-org">${parts[1] || ''}</p>
-                            <p>${parts[2] || ''}</p>
+                            <p class="cv-desc">${parts[2] || ''}</p>
                         </div>`;
                     }).join('');
                 }
@@ -210,9 +216,10 @@ const loadDynamicContent = async () => {
         });
 
         // Smoothly reveal content once loaded
-        document.querySelector('.hero-content').classList.add('content-loaded');
+        const heroContent = document.querySelector('.hero-content');
+        if (heroContent) heroContent.classList.add('content-loaded');
 
-        console.log(`Updated sections: ${count}`);
+        console.log(`Updated ${allContent.length} sections.`);
     } catch (err) {
         console.error("Error in loadDynamicContent:", err);
     }
@@ -291,25 +298,65 @@ document.addEventListener('DOMContentLoaded', async () => {
         await Promise.all([loadDynamicContent(), loadProjects()]);
     }
 
-    // Mobile Navigation Toggle
+    // Theme Toggle Button
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+        let lastDarkTheme = document.documentElement.getAttribute('data-theme');
+        if (lastDarkTheme === 'light') lastDarkTheme = '';
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            if (current !== 'light') {
+                lastDarkTheme = current || '';
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('site-theme', 'light');
+            } else if (lastDarkTheme) {
+                document.documentElement.setAttribute('data-theme', lastDarkTheme);
+                localStorage.setItem('site-theme', lastDarkTheme);
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.removeItem('site-theme');
+            }
+        });
+    }
+
+    // Subtle Scroll Reveal
+    const revealTargets = document.querySelectorAll('.metric-card, .cv-item, .skills-column, .awards-column, .contact-card');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealTargets.forEach(el => {
+            el.classList.add('reveal');
+            observer.observe(el);
+        });
+    }
 
     // Mobile Navigation Toggle
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-list');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    });
-
-    // Close mobile menu when a link is clicked
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
         });
-    });
+
+        // Close mobile menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    }
 
     // Header scroll background effect
     const header = document.querySelector('.header');
