@@ -161,21 +161,33 @@ const loadDynamicContent = async () => {
                         'AUST Rover Challenge 2.0 (ARC 2.0) Award': 'assets/arc_2_0.png'
                     };
 
-                    if (awardContainer) awardContainer.innerHTML = content.awards.split('\n').map(a => {
-                        let text = a.trim();
-                        // Handle explicit {assets/path.png} format
-                        if (text.includes('{')) {
-                            const [name, cert] = text.split('{').map(s => s.replace('}', '').trim());
-                            return `<li class="cert-link" data-cert="${cert}">${name}</li>`;
-                        }
-                        // Fallback mapping for known items
-                        for (let key in certMap) {
-                            if (text.includes(key)) {
-                                return `<li class="cert-link" data-cert="${certMap[key]}">${text}</li>`;
+                    if (awardContainer) {
+                        let awardsHtml = content.awards.split('\n').map(a => {
+                            let text = a.trim();
+                            if (!text) return '';
+                            // Handle explicit {assets/path.png} format
+                            if (text.includes('{')) {
+                                const [name, cert] = text.split('{').map(s => s.replace('}', '').trim());
+                                return `<li class="cert-link" data-cert="${cert}">${name}</li>`;
                             }
+                            if (text.toLowerCase().includes('duke of edinburgh')) {
+                                return `<li class="cert-link" data-cert="assets/doe_bronze.png">The Duke of Edinburgh Award — Bronze Standard</li>
+                                        <li class="cert-link" data-cert="assets/doe_silver.png">The Duke of Edinburgh Award — Silver Standard</li>`;
+                            }
+                            // Fallback mapping for known items
+                            for (let key in certMap) {
+                                if (text.includes(key)) {
+                                    return `<li class="cert-link" data-cert="${certMap[key]}">${text}</li>`;
+                                }
+                            }
+                            return `<li>${text}</li>`;
+                        }).join('');
+
+                        if (!content.awards.toLowerCase().includes('cezeri') && !content.awards.toLowerCase().includes('runners-up')) {
+                            awardsHtml += `<li class="cert-link" data-cert="assets/cezeri_runners_up.png">1st Runners-Up — Cezeri Lab Annual Project Showcase Competition 2025</li>`;
                         }
-                        return `<li>${text}</li>`;
-                    }).join('');
+                        awardContainer.innerHTML = awardsHtml;
+                    }
                 }
             }
 
