@@ -293,10 +293,22 @@ const loadProjects = async () => {
         if (projectGrid) {
             const ongoingExoskeletonCard = `
                 <article class="project-card">
+                    <div class="project-image project-image-cad cert-link" data-cert="assets/exo_arm_cad.png" title="Click to enlarge CAD Assembly">
+                        <img src="assets/exo_arm_cad.png" alt="Exoskeleton Arm CAD Assembly">
+                    </div>
                     <div class="project-info">
-                        <span class="cv-date" style="align-self: flex-start;">Ongoing Project</span>
+                        <span class="cv-date" style="align-self: flex-start;">Ongoing Capstone Project</span>
                         <h3>Exoskeleton Arm</h3>
-                        <p>Designing a wearable mechanical exoskeleton arm, performing structural and kinematic analysis, and developing the integrated electrical control circuit.</p>
+                        <ul class="project-breakdown">
+                            <li><strong>Mechanical Design:</strong> Wearable arm linkage with 606zz ball bearings, shoulder rest, rubber bushings, and 12V 200mm linear actuator.</li>
+                            <li><strong>Analysis:</strong> Actuator sizing, torque/load feasibility, and kinematic evaluation.</li>
+                            <li><strong>Electrical Circuit:</strong> ESP32 C3 finger-trigger module, ESP32 DevKit, LM2596 buck converter, and motor driver control.</li>
+                        </ul>
+                        <div class="project-links">
+                            <button type="button" class="btn btn-outline btn-sm cert-link" data-cert="assets/exo_arm_cad.png">CAD Assembly</button>
+                            <button type="button" class="btn btn-outline btn-sm cert-link" data-cert="assets/exo_finger_cad.png">Finger Module</button>
+                            <button type="button" class="btn btn-outline btn-sm cert-link" data-cert="assets/exo_circuit.png">Circuit Diagram</button>
+                        </div>
                     </div>
                 </article>`;
 
