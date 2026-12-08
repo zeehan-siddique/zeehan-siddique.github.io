@@ -55,7 +55,19 @@ const loadDynamicContent = async () => {
             else if (item.section_name === 'education' && content.raw) {
                 const container = document.querySelector('#education .cv-grid');
                 if (container) {
-                    container.innerHTML = content.raw.split('\n').map(line => {
+                    let expHtml = '';
+                    if (!content.raw.toLowerCase().includes('bpdb') && !content.raw.toLowerCase().includes('power development board')) {
+                        expHtml += `<div class="cv-item">
+                            <span class="cv-date">Internship</span>
+                            <h3 class="cert-link" data-cert="assets/bpdb_internship.png">Engineering Intern</h3>
+                            <p class="cv-org">Bangladesh Power Development Board (BPDB)</p>
+                            <ul class="cv-details">
+                                <li>Gained hands-on exposure to power generation systems, turbines, boilers, and plant operations.</li>
+                                <li>Observed electrical distribution, control instrumentation, and maintenance procedures.</li>
+                            </ul>
+                        </div>`;
+                    }
+                    container.innerHTML = expHtml + content.raw.split('\n').map(line => {
                         const parts = line.split('|').map(s => s.trim());
                         const meta = (parts[3] || '').toLowerCase().includes('cgpa') ? '' : (parts[3] || '');
                         return `<div class="cv-item">
@@ -74,7 +86,19 @@ const loadDynamicContent = async () => {
                     const certMap = {
                         'Mechanical Intern': 'assets/gph_internship.png'
                     };
-                    container.innerHTML = content.raw.split('\n').map(line => {
+                    let expHtml = '';
+                    if (!content.raw.toLowerCase().includes('bpdb') && !content.raw.toLowerCase().includes('power development board')) {
+                        expHtml += `<div class="cv-item">
+                            <span class="cv-date">Internship</span>
+                            <h3 class="cert-link" data-cert="assets/bpdb_internship.png">Engineering Intern</h3>
+                            <p class="cv-org">Bangladesh Power Development Board (BPDB)</p>
+                            <ul class="cv-details">
+                                <li>Gained hands-on exposure to power generation systems, turbines, boilers, and plant operations.</li>
+                                <li>Observed electrical distribution, control instrumentation, and maintenance procedures.</li>
+                            </ul>
+                        </div>`;
+                    }
+                    container.innerHTML = expHtml + content.raw.split('\n').map(line => {
                         const parts = line.split('|').map(s => s.trim());
                         let h3Content = parts[1] || '';
 
@@ -110,7 +134,19 @@ const loadDynamicContent = async () => {
             else if (item.section_name === 'activities' && content.raw) {
                 const container = document.querySelector('#activities .cv-grid');
                 if (container) {
-                    container.innerHTML = content.raw.split('\n').map(line => {
+                    let expHtml = '';
+                    if (!content.raw.toLowerCase().includes('bpdb') && !content.raw.toLowerCase().includes('power development board')) {
+                        expHtml += `<div class="cv-item">
+                            <span class="cv-date">Internship</span>
+                            <h3 class="cert-link" data-cert="assets/bpdb_internship.png">Engineering Intern</h3>
+                            <p class="cv-org">Bangladesh Power Development Board (BPDB)</p>
+                            <ul class="cv-details">
+                                <li>Gained hands-on exposure to power generation systems, turbines, boilers, and plant operations.</li>
+                                <li>Observed electrical distribution, control instrumentation, and maintenance procedures.</li>
+                            </ul>
+                        </div>`;
+                    }
+                    container.innerHTML = expHtml + content.raw.split('\n').map(line => {
                         const parts = line.split('|').map(s => s.trim());
                         return `<div class="cv-item">
                             <span class="cv-date">Activity</span>
@@ -185,11 +221,11 @@ const loadDynamicContent = async () => {
                     document.body.setAttribute('data-layout', content.layout);
                 }
 
-                // Update Logo (keep clean Z mark, omit photo)
+                // Update Logo (text only, no small logo beside name)
                 if (content.logoText) {
                     const logo = document.querySelector('.logo');
                     if (logo) {
-                        logo.innerHTML = `<span class="logo-mark">Z</span><span>${content.logoText}<span class="accent">.</span></span>`;
+                        logo.innerHTML = `<span>${content.logoText}<span class="accent">.</span></span>`;
                     }
                 }
 
@@ -254,14 +290,21 @@ const loadProjects = async () => {
 
         const projectGrid = document.querySelector('.project-grid');
         if (projectGrid) {
-            if (projects.length === 0) {
-                projectGrid.innerHTML = '<p style="text-align:center; color:var(--text-secondary); width: 100%;">More projects coming soon!</p>';
-                return;
-            }
+            const ongoingExoskeletonCard = `
+                <article class="project-card">
+                    <div class="project-info">
+                        <span class="cv-date" style="align-self: flex-start;">Ongoing Project</span>
+                        <h3>Exoskeleton Arm</h3>
+                        <p>Designing a wearable mechanical exoskeleton arm, performing structural and kinematic analysis, and developing the integrated electrical control circuit.</p>
+                    </div>
+                </article>`;
 
-            projectGrid.innerHTML = ''; // Clear loading
-            projects.forEach(project => {
-                const projectCard = `
+            const hasExoskeleton = projects && projects.some(p => (p.title || '').toLowerCase().includes('exoskeleton'));
+            let cardsHtml = hasExoskeleton ? '' : ongoingExoskeletonCard;
+
+            if (projects && projects.length > 0) {
+                projects.forEach(project => {
+                    cardsHtml += `
                         <article class="project-card">
                             <div class="project-image">
                                 <img src="${project.image_url || 'assets/placeholder.png'}" alt="${project.title}">
@@ -274,8 +317,10 @@ const loadProjects = async () => {
                                 </div>
                             </div>
                         </article>`;
-                projectGrid.innerHTML += projectCard;
-            });
+                });
+            }
+
+            projectGrid.innerHTML = cardsHtml;
         }
     } catch (err) {
         console.error("Error in loadProjects:", err);
