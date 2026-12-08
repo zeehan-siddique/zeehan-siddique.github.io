@@ -55,19 +55,7 @@ const loadDynamicContent = async () => {
             else if (item.section_name === 'education' && content.raw) {
                 const container = document.querySelector('#education .cv-grid');
                 if (container) {
-                    let expHtml = '';
-                    if (!content.raw.toLowerCase().includes('bpdb') && !content.raw.toLowerCase().includes('power development board')) {
-                        expHtml += `<div class="cv-item">
-                            <span class="cv-date">Internship</span>
-                            <h3 class="cert-link" data-cert="assets/bpdb_internship.png">Engineering Intern</h3>
-                            <p class="cv-org">Bangladesh Power Development Board (BPDB)</p>
-                            <ul class="cv-details">
-                                <li>Gained hands-on exposure to power generation systems, turbines, boilers, and plant operations.</li>
-                                <li>Observed electrical distribution, control instrumentation, and maintenance procedures.</li>
-                            </ul>
-                        </div>`;
-                    }
-                    container.innerHTML = expHtml + content.raw.split('\n').map(line => {
+                    container.innerHTML = content.raw.split('\n').map(line => {
                         const parts = line.split('|').map(s => s.trim());
                         const meta = (parts[3] || '').toLowerCase().includes('cgpa') ? '' : (parts[3] || '');
                         return `<div class="cv-item">
